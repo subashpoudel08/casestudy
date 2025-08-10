@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forensic Report — The O.J. Simpson Case</title>
+  <meta name="description" content="A one-page professional forensic report synthesizing crime scene, physical evidence, DNA analyses, handling procedures, and courtroom demonstratives for the O.J. Simpson case." />
+  <style>
+    :root{
+      --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#1e3a8a; --bg:#ffffff;
+      --max:900px; --lh:1.6; --h1:2rem; --h2:1.125rem; --small:0.95rem;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --ink:#e5e7eb; --muted:#9ca3af; --line:#1f2937; --bg:#0b1020; --accent:#93c5fd; }
+      body{ background: var(--bg); }
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:24px auto; padding:0 16px; max-width:var(--max);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans";
+      color:var(--ink); line-height:var(--lh); background:var(--bg);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    header.report-head{
+      border:1px solid var(--line); border-radius:16px; padding:20px 20px 16px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 60%);
+    }
+    .brandline{
+      height:6px; background:linear-gradient(90deg, var(--accent), #6366f1, #a855f7);
+      border-radius:999px; margin:-20px -20px 16px;
+    }
+    h1{ font-size:var(--h1); margin:0 0 6px; letter-spacing:.2px }
+    .subtitle{ color:var(--muted); margin:0 0 6px }
+    .meta{
+      display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center;
+      color:var(--muted); font-size:var(--small)
+    }
+    .badge{ padding:4px 10px; border:1px solid var(--line); border-radius:999px }
+    main article{ margin-top:16px }
+    section{ padding:10px 0; page-break-inside:avoid }
+    h2{
+      counter-increment: section; position:relative; font-size:var(--h2);
+      margin:14px 0 6px; font-weight:700; color:var(--ink);
+    }
+    h2::before{
+      content: counter(section) ". "; color:var(--accent); font-weight:700;
+    }
+    p, li{ color:var(--ink) }
+    ul{ margin:6px 0 4px 0; padding-left:1.1rem }
+    li{ margin:4px 0 }
+    .muted{ color:var(--muted) }
+    .small{ font-size:var(--small) }
+    hr{ border:0; border-top:1px solid var(--line); margin:14px 0 }
+    footer{
+      margin-top:14px; color:var(--muted); font-size:var(--small);
+      display:flex; justify-content:space-between; gap:12px; align-items:center
+    }
+    .dot{ width:6px; height:6px; background:var(--line); border-radius:999px; display:inline-block; margin:0 8px }
+    /* Print (one-page intent) */
+    @media print{
+      body{ margin:0; padding:18mm; }
+      header.report-head{ box-shadow:none; background:#fff }
+      a[href]:after{ content:"" }
+      footer{ position:fixed; bottom:12mm; left:18mm; right:18mm }
+      @page{ margin:18mm }
+    }
+  </style>
+</head>
+<body>
+  <header class="report-head">
+    <div class="brandline"></div>
+    <h1>Forensic Report — The O.J. Simpson Case</h1>
+    <p class="subtitle">One‑page synthesis of crime scene findings, physical evidence, DNA analyses, handling procedures, and courtroom demonstratives.</p>
+    <div class="meta">
+      <div>Scope: Forensic analysis distilled from OJ Verdict Interactive dataset</div>
+      <div class="badge" id="gen-date">Generated: —</div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <section>
+        <h2>Executive Summary</h2>
+        <ul>
+          <li>Two victims (Nicole Brown Simpson, Ronald Goldman) located at 875 S. Bundy Drive with multiple sharp‑force injuries, indicating rapid, close‑quarters assault and substantial bloodletting.</li>
+          <li>Prosecution emphasized forensic evidence (blood, gloves, DNA); defense advanced reasonable doubt by contesting chain of custody, contamination risks, and evidence‑handling credibility.</li>
+          <li>DNA findings (including Rockingham socks) were probative but ultimately counterweighted by perceived procedural lapses and credibility disputes; verdict: not guilty.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Crime Scene Examination (Bundy Drive)</h2>
+        <ul>
+          <li>Indicators: police tape, evidence markers, extensive blood on sidewalk/foliage; injuries consistent with multiple stabbing/slashing events.</li>
+          <li>Blood pattern context suggests a dynamic struggle with likely transfer of trace materials near primary loci.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Victimology and Wounds</h2>
+        <ul>
+          <li>Victims identified: Nicole Brown Simpson (reported as 25) and Ronald Goldman (25).</li>
+          <li>Sharp‑force trauma (stabbing/slashing), consistent with edged‑weapon use and multiple force applications.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Physical Evidence (Selected)</h2>
+        <ul>
+          <li>Blood evidence at Bundy scene and associated documentation.</li>
+          <li>Gloves central to evidentiary narrative and in‑court demonstration (“glove incident”).</li>
+          <li>Rockingham socks with DNA associations to O.J. Simpson, Nicole Brown Simpson, and Ronald Goldman (as presented).</li>
+          <li>White Bronco context relevant to timeline; less central to laboratory forensics within dataset.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Laboratory and Analytical Findings</h2>
+        <ul>
+          <li>DNA testing referenced with FBI involvement and subsequent lab analyses; Rockingham socks yielded mixed DNA consistent with involved parties.</li>
+          <li>Analyst commentary described the forensic case as strong yet substantially contested via handling and credibility challenges.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Chain of Custody and Handling</h2>
+        <ul>
+          <li>Defense emphasized alleged mishandling and contamination risks across collection, storage, and transfer, eroding probative weight.</li>
+          <li>Juror trust in procedural integrity and witness credibility was decisive in weighing scientific findings.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Courtroom Demonstratives and Impact</h2>
+        <ul>
+          <li>Glove fitting demonstration reinforced reasonable doubt and reframed the probative value of the physical exhibit.</li>
+          <li>Graphic exhibits underscored brutality but did not overcome doubts about evidence integrity and handling.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Expert and Investigator Testimony</h2>
+        <ul>
+          <li>Detective testimony (e.g., Tom Lange) provided scene chronology and context linking to physical evidence narratives.</li>
+          <li>Legal and expert commentary spotlighted handling vulnerabilities, shaping juror interpretations of scientific results.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Jury Interpretation of Forensics</h2>
+        <ul>
+          <li>Evaluation balanced DNA and physical exhibits against asserted procedural flaws; doubts about chain of custody, contamination, and credibility contributed to acquittal.</li>
+        </ul>
+      </section>
+
+      <hr />
+
+      <section>
+        <h2>Forensic Practice Takeaways</h2>
+        <ul>
+          <li>Airtight scene control and documentation to preempt contamination claims.</li>
+          <li>Rigorous, transparent chain‑of‑custody with tamper‑evident protocols.</li>
+          <li>Robust lab QA/QC and clear mixture/stochastic reporting resilient to cross‑examination.</li>
+          <li>Validate demonstratives to avoid misleading impressions overshadowing the science.</li>
+          <li>Preserve investigator/analyst credibility through consistent, defensible procedures and testimony.</li>
+        </ul>
+      </section>
+
+      <section class="small muted">
+        <h2>Sources</h2>
+        <p>OJ Verdict Interactive dataset (assets/video_data.js) and case‑study rendering pages.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div>Prepared for analysis and learning purposes</div>
+    <div><span class="dot"></span> One‑page brief <span class="dot"></span></div>
+  </footer>
+
+  <script>
+    (function(){
+      const el = document.getElementById('gen-date');
+      if(!el) return;
+      const d = new Date();
+      el.textContent = 'Generated: ' + d.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'2-digit' });
+    })();
+  </script>
+</body>
+</html>
