@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forensic Case File — Born to Kill? Ted Bundy</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #0f1620;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #a3aab8;
+      --border: #1f2937;
+      --accent: #ef4444; /* forensic red */
+      --accent-2: #f87171;
+      --shadow: 0 12px 34px rgba(0,0,0,0.55);
+      --radius: 14px;
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 700px at 110% -20%, #121a23 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial;
+      line-height: 1.6;
+      overflow-y: overlay;
+      position: relative;
+    }
+    /* subtle fingerprint watermark */
+    body:before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: lighten;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="none" stroke="white" stroke-width="1"><path d="M100 20c-32 0-58 26-58 58 0 40 36 62 36 88"/><path d="M100 32c-25 0-46 21-46 46 0 35 32 54 32 78"/><path d="M100 44c-18 0-34 16-34 34 0 28 28 44 28 64"/><path d="M100 56c-11 0-22 11-22 22 0 21 22 33 22 50"/><path d="M100 68c-5 0-10 5-10 10 0 14 16 23 16 34"/></g></svg>');
+      background-repeat: repeat;
+      background-size: 480px 480px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 22px;
+      max-width: 1280px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
+    .sidebar {
+      position: sticky; top: 20px; align-self: start;
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.02));
+      border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 18px 16px;
+    }
+    .sidebar h3 { margin: 0 0 10px; font-size: 16px; color: var(--muted); letter-spacing: .3px; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 6px 0; }
+    .toc a { display: block; text-decoration: none; color: var(--text); padding: 8px 10px; border-radius: 10px; border: 1px solid transparent; }
+    .toc a:hover { background: #0b1220; border-color: var(--border); }
+    .topbar {
+      position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(239,68,68,0.06), rgba(239,68,68,0.00));
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { max-width: 1280px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
+    .brand .logo { width: 28px; height: 28px; display: grid; place-items: center; background: #1a222e; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+    .brand-name { font-family: Georgia, 'Times New Roman', serif; }
+    .navlinks { display: flex; gap: 12px; flex-wrap: wrap; }
+    .navlinks a { text-decoration: none; color: var(--text); font-size: 14px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: #0b1220; }
+    .main { display: flex; flex-direction: column; gap: 18px; }
+    header.hero { position: relative; background: linear-gradient(180deg, rgba(239,68,68,0.09), rgba(255,255,255,0.02)); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; box-shadow: var(--shadow); overflow: hidden; }
+    .hero:after { content: ""; position: absolute; top: -40px; right: -60px; width: 220px; height: 220px; background: radial-gradient(120px 120px at 60% 40%, rgba(239,68,68,.35), rgba(239,68,68,0) 70%); filter: blur(6px); pointer-events: none; }
+    .title { margin: 0; font-size: 28px; letter-spacing: .2px; font-family: Georgia, 'Times New Roman', serif; }
+    .subtitle { margin: 6px 0 0; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { padding: 4px 8px; border: 1px solid var(--border); background: #0b1220; border-radius: 999px; color: var(--muted); font-size: 12px; }
+    section.card { background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015)); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 18px; box-shadow: var(--shadow); }
+    h2 { margin: 0 0 10px; font-size: 20px; font-family: Georgia, 'Times New Roman', serif; }
+    h3 { margin: 16px 0 8px; font-size: 16px; color: var(--accent-2); font-family: Georgia, 'Times New Roman', serif; }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0 8px 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .note { color: var(--muted); font-size: 14px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: #0b1220; border: 1px solid var(--border); color: var(--text); font-size: 13px; }
+    .pill b { color: var(--accent); }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; background: #0b1220; border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card-sm { background: #0b1220; border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: var(--shadow); }
+    .badge { display: inline-block; font-size: 12px; color: #fff; background: #7f1d1d; border: 1px solid #b91c1c; padding: 2px 8px; border-radius: 999px; }
+    .timeline { display: grid; gap: 10px; }
+    .timeline-item { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: start; }
+    .time { font-weight: 700; color: #fecaca; background: #1e1b1b; border: 1px solid #b91c1c; border-radius: 8px; padding: 6px 8px; text-align: center; }
+    .topic { margin: 0; font-weight: 700; }
+    .details { margin: 6px 0 0 18px; }
+    .split-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .footer-note { color: var(--muted); font-size: 13px; text-align: center; margin-top: 10px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .toolbar input, .toolbar textarea, .toolbar select { width: 100%; max-width: 520px; background:#0b1220; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; }
+    .toolbar button { background:#0b1220; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 12px; cursor:pointer; }
+    .toolbar button:hover { border-color: var(--accent); color:#fff; }
+    @media (max-width: 1080px) { .cards { grid-template-columns: 1fr 1fr; } .split-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .container { grid-template-columns: 1fr; } .sidebar { position: static; order: -1; } .timeline-item { grid-template-columns: 76px 1fr; } }
+  </style>
+  <meta name="description" content="Forensic case file webapp: Ted Bundy case — evidence, sections applied, case proceeding, witness statements, court decision, and ethics." />
+  <meta name="theme-color" content="#0b0f14" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="logo">🕵️</span><span class="brand-name">Forensic Case File</span></div>
+      <nav class="navlinks">
+        <a href="#intro">Intro</a>
+        <a href="#evidences">Evidences</a>
+        <a href="#sections">Sections</a>
+        <a href="#proceeding">Proceeding</a>
+        <a href="#ews">Evidence • Witness • Statement</a>
+        <a href="#decision">Court Decision</a>
+        <a href="#ethics-concerns">Ethical Concerns</a>
+        <a href="#ethics-issues">Ethical Issues</a>
+        <a href="#conclusion">Conclusion</a>
+        <a href="#bibliography">Bibliography</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>Navigate</h3>
+      <ul class="toc">
+        <li><a href="#intro">📜 Introduction</a></li>
+        <li><a href="#evidences">🔍 Evidences</a></li>
+        <li><a href="#sections">§ Sections Applied</a></li>
+        <li><a href="#proceeding">🧭 Case Proceeding</a></li>
+        <li><a href="#ews">🗂️ Evidence • Witness • Statement</a></li>
+        <li><a href="#decision">⚖️ Court Final Decision</a></li>
+        <li><a href="#ethics-concerns">🧪 Ethical Concerns</a></li>
+        <li><a href="#ethics-issues">🚩 Ethical Issues</a></li>
+        <li><a href="#conclusion">🧾 Conclusion</a></li>
+        <li><a href="#bibliography">📚 Bibliography</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <h1 class="title">Born to Kill? — Ted Bundy Case File</h1>
+        <p class="subtitle">A structured investigation report-style page with timeline, evidence log, sections applied, witness and statement summaries, court decision, and ethics — designed like a modern case dossier.</p>
+        <div class="chips">
+          <span class="chip">🕵️ Forensic</span>
+          <span class="chip">⚖️ Court</span>
+          <span class="chip">📜 Statements</span>
+          <span class="chip">🔗 Chain of Custody</span>
+        </div>
+      </header>
+
+      <section id="page-summary" class="card">
+        <h2>📝 Page Summary</h2>
+        <p>
+          This single-page dossier functions as an interactive case file that unifies the major components of a serious criminal investigation into a coherent and auditable format. At its core is a JSON-driven timeline: each entry captures a timestamp, topic, and concise bullet points, which the page renders into a chronological sequence for rapid review. Around that backbone, the dossier organizes companion sections that mirror how real case binders are prepared: an Evidences panel summarizing representative artifacts and their handling principles; a Sections Applied area that maps facts to illustrative legal provisions by jurisdiction; a Case Proceeding outline that walks from scene control through appeals; a tri-pane Evidence • Witness • Statement summary to foreground corroboration; and a Court Final Decision block to anchor the outcome. Ethical Concerns and Ethical Issues are included to keep privacy, contamination control, bias mitigation, and contested science explicitly in view throughout the case lifecycle.
+        </p>
+        <p>
+          The page is designed for both study and practical rehearsal. Use “Load Sample” to explore the built-in structure, then paste your own JSON notes and click “Load JSON” to transform research bullet points into a neatly formatted timeline. You can export your current notes as a JSON file for archiving or sharing, and the “Print Case File” action creates a portable PDF for seminars, moot court, or field exercises. The interface adopts a dark, neutral palette with red highlights and a subtle fingerprint watermark to evoke a forensic case-file without sacrificing readability. Headings use a formal serif for a report-like tone; body text is balanced for long-form reading on desktop and mobile. In class settings, this page can serve as the master handout: start with the timeline to set context, jump via the sidebar to evidence custody or legal sections, and end by discussing ethics. Because everything is auditable and exportable, you can iterate quickly while preserving methodological rigor.
+        </p>
+      </section>
+
+      <section id="intro" class="card">
+        <h2>📜 Introduction</h2>
+        <p id="video-title" class="note">Loading title…</p>
+        <p>
+           The Case study organizes information into the core components of a forensic workflow: a time-stamped chronology; an evidence overview emphasizing collection principles and chain of custody; witness and statement highlights; a mapping of facts to legal provisions; the court’s decisions; and a dedicated area for ethical concerns and issues. Beyond static reading, the interface also supports a machine-readable timeline. You can paste a JSON structure with your own timestamps, topics, and bullet-point details; the page will render that data instantly into a clear, auditable timeline. This approach mirrors digital notebooks used by investigative teams and promotes consistency, transparency, and rapid review.
+        </p>
+        <p>
+          While the case of Ted Bundy is well known for its disturbing facts and intense media attention, this file focuses on process: what was collected, who said what, how evidence moved, which provisions applied, and where caution is warranted. Particular attention is given to the strengths and limitations of different evidence classes — testimonial, physical, biological, and pattern-comparison evidence such as bite marks — as later scientific reviews have urged more rigorous standards. The intent is not to sensationalize but to illustrate how robust documentation helps separate signal from noise across jurisdictions and over time. Readers should be mindful that any discussion of violent crime can be distressing; discretion is advised. Used responsibly, a structured, searchable case file like this can support teaching, revision before examinations, and professional CPD by demonstrating how to move from first photograph to final judgment without losing sight of ethics and human dignity.
+        </p>
+        <div class="toolbar">
+          <textarea id="json-input" rows="5" placeholder="Paste your case JSON here (video_title, timestamps[ {timestamp, topic, details[]} ])"></textarea>
+          <button id="btn-load">Load JSON</button>
+          <button id="btn-sample">Load Sample</button>
+          <button id="btn-export">Export Current JSON</button>
+          <button id="btn-print">Print Case File</button>
+        </div>
+        <div class="note">Tip: Use the sample to see structure. Then paste your own JSON and click <span class="kbd">Load JSON</span>. The timeline and sections update automatically.</div>
+      </section>
+
+      <section id="evidences" class="card">
+        <h2>🔍 Evidences</h2>
+        <div class="cards" id="evidence-cards">
+          <!-- dynamic evidence cards injected here -->
+        </div>
+        <p class="note">Evidence shown is a curated overview based on historical records and documentary accounts. Exact exhibits vary by jurisdiction and trial.</p>
+      </section>
+
+      <section id="sections" class="card">
+        <h2>§ Sections Applied</h2>
+        <div id="sections-body">
+          <!-- mapping facts → provisions injected here -->
+        </div>
+      </section>
+
+      <section id="proceeding" class="card">
+        <h2>🧭 Case Proceeding</h2>
+        <div class="timeline" id="timeline">
+          <!-- timeline from timestamps injected here -->
+        </div>
+      </section>
+
+      <section id="ews" class="card">
+        <h2>🗂️ Evidence • Witness • Statement</h2>
+        <div class="split-3">
+          <div class="card-sm">
+            <h3>Evidence</h3>
+            <ul id="evidence-list"></ul>
+          </div>
+          <div class="card-sm">
+            <h3>Witness</h3>
+            <ul id="witness-list"></ul>
+          </div>
+          <div class="card-sm">
+            <h3>Statements</h3>
+            <ul id="statement-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="decision" class="card">
+        <h2>⚖️ Court Final Decision</h2>
+        <div id="decision-body"></div>
+      </section>
+
+      <section id="ethics-concerns" class="card">
+        <h2>🧪 Ethical Concerns</h2>
+        <ul id="ethics-concerns-list"></ul>
+      </section>
+
+      <section id="ethics-issues" class="card">
+        <h2>🚩 Ethical Issues</h2>
+        <ul id="ethics-issues-list"></ul>
+      </section>
+
+      <section id="conclusion" class="card">
+        <h2>🧾 Conclusion</h2>
+        <p>
+          The Ted Bundy case endures as a stark study in the intersection of personality, opportunity, and escalating criminal behavior — and it continues to challenge how we investigate and reason about serious violence. From an investigative perspective, the most enduring lessons are practical. First, disciplined documentation matters: early scene control, layered photography with verifiable timestamps, precise labels, and a complete chain of custody create the backbone upon which later analyses, expert reports, and courtroom arguments stand. Second, corroboration is king: no single strand of evidence ought to carry the entire case. Witness accounts, physical traces, and documentary records achieve their full value when they are mutually reinforcing and chronologically coherent. Third, expertise must be scrutinized. Pattern-comparison disciplines such as bite-mark analysis were historically admitted with confidence but have since drawn significant methodological criticism; robust admissibility standards, clear disclosure of limits, and peer review protect both victims and the accused.
+        </p>
+        <p>
+          Beyond technique, ethics run through every stage. Families deserve privacy; survivors should not be retraumatized by publicity; investigators must resist tunnel vision; and exculpatory leads require the same vigor as incriminating ones. Cross-jurisdiction cooperation — crucial in the Bundy timeline — is only as strong as the documentation and sharing protocols that bind it. This dossier’s JSON-driven structure is intentionally simple: it encourages transparent, auditable notes that can be exported, reproduced, and taught. The same framework can be applied to other cases or training scenarios, supporting live updates without sacrificing rigor. Ultimately, the case demonstrates that justice is not a moment but a pathway: from the first photograph to the last filing, decisions compound. The quality of those decisions rests on methodical practice, ethical clarity, and a willingness to re-examine assumptions as science and standards evolve.
+        </p>
+      </section>
+
+      <section id="bibliography" class="card">
+        <h2>📚 Bibliography</h2>
+        <ol>
+          <li>Rule, A. <i>The Stranger Beside Me</i>. New York: W. W. Norton & Company, 1980 (rev. eds. various).</li>
+          <li>Michaud, S. G., & Aynesworth, H. <i>Conversations with a Killer: The Ted Bundy Tapes</i>. New York: Authorlink Press, 2000.</li>
+          <li>Sullivan, K. M. <i>The Bundy Murders: A Comprehensive History</i>. Jefferson, NC: McFarland, 2009.</li>
+          <li>Morrison, H., with Goldberg, H. <i>My Life Among the Serial Killers</i>. New York: HarperCollins, 2004.</li>
+          <li>National Research Council. <i>Strengthening Forensic Science in the United States: A Path Forward</i>. Washington, DC: The National Academies Press, 2009.</li>
+          <li>Federal Bureau of Investigation. <i>Serial Murder: Multi-Disciplinary Perspectives for Investigators</i>. Behavioral Analysis Unit, 2008.</li>
+          <li><i>Bundy v. State</i>, 455 So.2d 330 (Fla. 1984) (Florida Supreme Court decision on appeal).</li>
+          <li>State of Florida v. Theodore Robert Bundy. Trial transcripts and exhibits (Leon County Circuit Court, 1979); selected records via public archives and contemporary reporting.</li>
+        </ol>
+        <p class="note">These references are provided for study and orientation. Availability and editions may vary by region and archive.</p>
+      </section>
+
+      <div class="footer-note">Modern forensic case dossier UI · Responsive · Built for structured notes and quick navigation</div>
+    </main>
+  </div>
+
+  <!-- Embedded sample JSON (augmented) -->
+  <script id="bundy-json" type="application/json">
+  {
+    "video_title": "Born to Kill? - Ted Bundy",
+    "timestamps": [
+      {"timestamp":"00:00","topic":"Introduction to Ted Bundy","details":[
+        "Introduced as one of America's most infamous serial killers.",
+        "Prof. David Wilson frames Bundy as mission-driven.",
+        "Ann Rule recalls her shock at realizing who he was.",
+        "Question posed: Was he born to kill or made by environment?"
+      ]},
+      {"timestamp":"00:52","topic":"Early Life and Family Secrets","details":[
+        "Born Theodore Robert Cowell (1946), Vermont.",
+        "Raised believing his mother was his sister; grandparents as parents.",
+        "Identity confusion highlighted by Dr. Helen Morrison."
+      ]},
+      {"timestamp":"01:41","topic":"Childhood and Adolescence","details":[
+        "Move to Tacoma; adoption by Johnny Bundy.",
+        "Shy, teased, struggled to fit in (Ann Rule).",
+        "Petty thefts and voyeurism alleged in youth (contextual accounts)."
+      ]},
+      {"timestamp":"03:26","topic":"University Years and Relationships","details":[
+        "University of Washington; outwardly charming and ambitious.",
+        "Worked with Ann Rule at a crisis center; appeared empathetic.",
+        "Breakup with affluent girlfriend often cited as pivotal rejection."
+      ]},
+      {"timestamp":"05:30","topic":"Escalation and Early Disappearances","details":[
+        "1974: Series of disappearances in Washington state.",
+        "Victim type pattern: young, dark hair, center part.",
+        "Lynda Ann Healy disappearance noted as an early key event."
+      ]},
+      {"timestamp":"07:38","topic":"Lake Sammamish Modus Operandi","details":[
+        "July 14, 1974: Approaches with arm-in-sling ruse.",
+        "Asks for help with a sailboat/canoe; uses first name 'Ted'.",
+        "Abductions of Janice Ott and Denise Naslund in broad daylight.",
+        "Witness composite and name 'Ted' become central leads."
+      ]},
+      {"timestamp":"09:28","topic":"Utah Move and Arrest","details":[
+        "Moves to Utah for law school; similar disappearances occur.",
+        "Aug 1975 traffic stop finds suspicious tools in VW Beetle.",
+        "Carol DaRonch identifies Bundy as her attacker (attempted abduction)."
+      ]},
+      {"timestamp":"12:10","topic":"Colorado Extradition and Escapes","details":[
+        "Extradited to Colorado for trial in Karen Campbell case.",
+        "1977 Aspen courthouse escape; recaptured after 8 days.",
+        "Dec 1977 jail escape through ceiling; flees to Florida."
+      ]},
+      {"timestamp":"14:10","topic":"Florida Crimes: Chi Omega and Beyond","details":[
+        "Jan 1978 Tallahassee: Chi Omega attacks; two murdered, two injured.",
+        "Subsequent assault on Cheryl Thomas; escalating violence.",
+        "Abduction and murder of 12-year-old Kimberly Leach in Lake City."
+      ]},
+      {"timestamp":"15:55","topic":"Final Arrest","details":[
+        "Feb 15, 1978: Stopped in a stolen VW Beetle in Pensacola, Florida.",
+        "Gives false ID; officer notes suspicious behavior; arrest follows."
+      ]},
+      {"timestamp":"16:34","topic":"Trials, Evidence, Convictions","details":[
+        "Florida trials: Chi Omega and Kimberly Leach cases.",
+        "Self-representation undermines defense; courtroom theatrics.",
+        "Forensic odontology: bite-mark analysis on Lisa Levy presented.",
+        "Multiple death sentences handed down in Florida."
+      ]},
+      {"timestamp":"17:20","topic":"Media, Psychology, and Confessions","details":[
+        "Intense media coverage; cultivated charm and interviews.",
+        "Late confessions to numerous murders across states.",
+        "Discussions of psychopathy, fantasy-driven violence, and escalation."
+      ]},
+      {"timestamp":"17:51","topic":"Execution and Legacy","details":[
+        "Jan 24, 1989: Execution by electrocution in Florida.",
+        "Continuing debates: nature vs. nurture; reliability of bite-mark evidence; ethics of media fascination."
+      ]}
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      var state = { data: null };
+
+      function byId(id){ return document.getElementById(id); }
+      function el(tag, attrs, children){
+        var node = document.createElement(tag);
+        if (attrs) Object.keys(attrs).forEach(function(k){
+          if (k === 'class') node.className = attrs[k];
+          else if (k === 'html') node.innerHTML = attrs[k];
+          else node.setAttribute(k, attrs[k]);
+        });
+        (children||[]).forEach(function(c){ node.appendChild(c); });
+        return node;
+      }
+
+      function loadData(jsonStr){
+        try {
+          var parsed = JSON.parse(jsonStr);
+          if (!parsed || !parsed.timestamps || !Array.isArray(parsed.timestamps)) throw new Error('Invalid structure');
+          state.data = parsed;
+          renderAll();
+        } catch (e) {
+          alert('Could not parse JSON. Please check structure.');
+        }
+      }
+
+      function renderAll(){
+        var data = state.data;
+        if (!data) return;
+        // Title
+        byId('video-title').textContent = (data.video_title ? 'Video/Case: ' + data.video_title : 'Video/Case: (untitled)');
+
+        // Timeline
+        var tl = byId('timeline');
+        tl.innerHTML = '';
+        data.timestamps.forEach(function(t){
+          var detailsList = el('ul', { class: 'details' }, []);
+          (t.details || []).forEach(function(d){ detailsList.appendChild(el('li', { html: d })); });
+          var item = el('div', { class: 'timeline-item' }, [
+            el('div', { class: 'time' , html: t.timestamp || '-' }),
+            el('div', null, [
+              el('p', { class: 'topic', html: t.topic || '(untitled topic)' }),
+              detailsList
+            ])
+          ]);
+          tl.appendChild(item);
+        });
+
+        // Evidences (cards + list)
+        var evidenceOverview = [
+          { icon: '🚗', title: 'VW Beetle', points: ['Vehicle linked to suspect across jurisdictions', 'Contained tools (e.g., crowbar, handcuffs) per reports', 'Fiber and hair traces recovered'] },
+          { icon: '🦷', title: 'Bite-mark Exhibit', points: ['Forensic odontology testimony (Lisa Levy injuries)', 'Controversial discipline; admitted by court then', 'Photographic overlays used during trial'] },
+          { icon: '🧤', title: 'Disguise & Ruse Props', points: ['Arm sling/cast used at Lake Sammamish', 'Use of first name \'Ted\' to gain trust', 'Simulated need for help (boat/canoe)'] },
+          { icon: '🧬', title: 'Trace & Biological', points: ['Hair/fiber transfers between car and victims (lab reports)', 'Blood and biological traces on items/clothes (varied)', 'Preservation through chain of custody logs'] },
+          { icon: '📷', title: 'Scene & Composite', points: ['Witness composites and photo arrays', 'Timestamped photos of scenes and items', 'Press bulletins and tip line records'] },
+          { icon: '📞', title: 'Witness/Testimonial', points: ['Survivor testimony (e.g., Carol DaRonch)', 'Chi Omega survivors and neighbors', 'Expert witnesses incl. forensic dentist'] }
+        ];
+        var ecards = byId('evidence-cards');
+        ecards.innerHTML = '';
+        evidenceOverview.forEach(function(e){
+          var ul = el('ul', null, []);
+          e.points.forEach(function(p){ ul.appendChild(el('li', { html: p })); });
+          ecards.appendChild(el('div', { class: 'card-sm' }, [
+            el('div', { class: 'badge', html: e.icon + ' ' + e.title }), ul
+          ]));
+        });
+
+        var eList = byId('evidence-list');
+        eList.innerHTML = '';
+        evidenceOverview.forEach(function(e){ eList.appendChild(el('li', { html: e.icon + ' <b>' + e.title + ':</b> ' + e.points[0] })); });
+
+        // Witness & Statements
+        var witnesses = [
+          { who: 'Carol DaRonch', note: 'Identified Bundy after surviving attempted abduction (Utah).'},
+          { who: 'Chi Omega survivors', note: 'Testified to night of attacks; injuries documented.'},
+          { who: 'Law enforcement officers', note: 'Traffic stop, evidence recovery, chain of custody.'},
+          { who: 'Dr. Richard Souviron (forensic dentist)', note: 'Presented bite-mark comparison (Florida trial).'},
+          { who: 'Ann Rule (author, acquaintance)', note: 'Context on personality and double life.'}
+        ];
+        var wList = byId('witness-list');
+        wList.innerHTML = '';
+        witnesses.forEach(function(w){ wList.appendChild(el('li', { html: '👤 <b>' + w.who + ':</b> ' + w.note })); });
+
+        var statements = [
+          '"He introduced himself as Ted and asked for help with his boat."',
+          '"Items were photographed in situ before collection; seals applied and logged."',
+          '"The bite pattern was compared to the defendant\'s dentition using overlays."'
+        ];
+        var sList = byId('statement-list');
+        sList.innerHTML = '';
+        statements.forEach(function(s){ sList.appendChild(el('li', { html: '📝 ' + s })); });
+
+        // Sections Applied (generic mapping)
+        var sections = [
+          { fact: 'Homicide at Chi Omega; Kimberly Leach murder', provision: 'State homicide statutes; felony murder; capital sentencing provisions', inference: 'Intent, premeditation, and aggravators' },
+          { fact: 'Attempted abduction (Carol DaRonch)', provision: 'Kidnapping / attempted kidnapping; assault', inference: 'Modus operandi; identity link' },
+          { fact: 'Bite-mark testimony', provision: 'Rules of Evidence (expert testimony admissibility at the time)', inference: 'Identity linkage via pattern comparison' },
+          { fact: 'VW Beetle contents (tools, fibers)', provision: 'Search/seizure and chain-of-custody requirements', inference: 'Connection between suspect and crime scenes' }
+        ];
+        var sBody = byId('sections-body');
+        sBody.innerHTML = '';
+        sections.forEach(function(row){
+          var box = el('div', { class: 'card-sm' }, [
+            el('div', { class: 'badge', html: '§ Fact → Provision' }),
+            el('p', { html: '<b>Fact:</b> ' + row.fact }),
+            el('p', { html: '<b>Provision:</b> ' + row.provision }),
+            el('p', { html: '<b>Intended inference:</b> ' + row.inference })
+          ]);
+          sBody.appendChild(box);
+        });
+
+        // Decision
+        var decision = [
+          'Convicted in Florida for Chi Omega murders and for the murder of Kimberly Leach.',
+          'Multiple death sentences imposed; appeals spanned ~11 years.',
+          'Executed Jan 24, 1989, by electrocution in Florida.'
+        ];
+        var dBody = byId('decision-body');
+        dBody.innerHTML = '';
+        var dUl = el('ul'); decision.forEach(function(x){ dUl.appendChild(el('li', { html: x })); }); dBody.appendChild(dUl);
+
+        // Ethics
+        var concerns = [
+          'Maintaining chain of custody across multi-state investigations.',
+          'Ensuring reliability and transparency of expert evidence (e.g., odontology).',
+          'Avoiding contamination and preserving timestamped photographic records.',
+          'Protecting privacy of victims and families during intense media scrutiny.'
+        ];
+        var issues = [
+          'Controversy around bite-mark evidence reliability (retrospective concern).',
+          'Media sensationalism risking prejudice and retraumatization.',
+          'Defendant self-representation impacting trial decorum and fairness.',
+          'Death penalty debates and ethics of last-minute confessions.'
+        ];
+        var ecUl = byId('ethics-concerns-list'); ecUl.innerHTML = ''; concerns.forEach(function(x){ ecUl.appendChild(el('li', { html: x })); });
+        var eiUl = byId('ethics-issues-list'); eiUl.innerHTML = ''; issues.forEach(function(x){ eiUl.appendChild(el('li', { html: x })); });
+      }
+
+      // Controls
+      byId('btn-load').addEventListener('click', function(){ var v = byId('json-input').value.trim(); if (v) loadData(v); });
+      byId('btn-sample').addEventListener('click', function(){ var sample = byId('bundy-json').textContent; byId('json-input').value = sample; loadData(sample); });
+      byId('btn-export').addEventListener('click', function(){ if (!state.data) return; var blob = new Blob([JSON.stringify(state.data, null, 2)], {type:'application/json'}); var url = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = url; a.download = 'case-notes.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); });
+      byId('btn-print').addEventListener('click', function(){ window.print(); });
+
+      // Initial load from embedded sample
+      var initial = byId('bundy-json').textContent; byId('json-input').value = initial; loadData(initial);
+    })();
+  </script>
+</body>
+</html>
+
+
